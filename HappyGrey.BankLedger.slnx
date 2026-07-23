@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HappyGrey.BankLedger.Api/HappyGrey.BankLedger.Api.csproj" />
+    <Project Path="src/HappyGrey.BankLedger.Application/HappyGrey.BankLedger.Application.csproj" />
+    <Project Path="src/HappyGrey.BankLedger.Domain/HappyGrey.BankLedger.Domain.csproj" />
+    <Project Path="src/HappyGrey.BankLedger.Infrastructure/HappyGrey.BankLedger.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/HappyGrey.BankLedger.IntegrationTests/HappyGrey.BankLedger.IntegrationTests.csproj" />
+    <Project Path="tests/HappyGrey.BankLedger.UnitTests/HappyGrey.BankLedger.UnitTests.csproj" />
+  </Folder>
+</Solution>
