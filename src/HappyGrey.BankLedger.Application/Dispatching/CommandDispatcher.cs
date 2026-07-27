@@ -64,7 +64,9 @@ public sealed class CommandDispatcher(IServiceProvider serviceProvider, IApplica
             // Discard everything this attempt tentatively wrote and replay the winner's response.
             await transaction.RollbackAsync(cancellationToken);
 
-            var winner = await dbContext.IdempotencyKeys.FindAsync([idempotentCommand.IdempotencyKey], cancellationToken)
+            var winner = await dbContext.IdempotencyKeys
+                .AsNoTracking()
+                .SingleOrDefaultAsync(k => k.Key == idempotentCommand.IdempotencyKey, cancellationToken)
                 ?? throw new IdempotencyKeyConflictException(idempotentCommand.IdempotencyKey);
             return Replay<TResult>(winner, idempotentCommand.IdempotencyKey, requestHash);
         }
