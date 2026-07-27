@@ -1,0 +1,36 @@
+﻿services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: bankledger
+      POSTGRES_USER: bankledger
+      POSTGRES_PASSWORD: bankledger
+    ports:
+      - "5432:5432"
+    volumes:
+      - bankledger-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bankledger -d bankledger"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  happygrey.bankledger:
+    image: happygrey.bankledger
+    build:
+      context: .
+      dockerfile: src/HappyGrey.BankLedger.Api/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__BankLedger: "Host=postgres;Port=5432;Database=bankledger;Username=bankledger_app;Password=bankledger_app"
+      ConnectionStrings__BankLedgerMigrations: "Host=postgres;Port=5432;Database=bankledger;Username=bankledger;Password=bankledger"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  bankledger-postgres-data:
+
